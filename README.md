@@ -4,7 +4,7 @@ ai engineer. builder. shipping stuff that actually works.
 
 i'm currently building **saral ai** — a multilingual voice ai agent for indian businesses.
 answers calls 24/7, speaks hindi/marathi/tamil, handles faqs, qualifies leads, sends summaries to owners.
-basically so small businesses never miss a customer again.
+basically so small businesses never miss a customer.
 
 ---
 
