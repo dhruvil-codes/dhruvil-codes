@@ -330,7 +330,7 @@ def render_contrib_graph() -> str:
         elif started:
             break
 
-    palette = [SURFACE, "#5c220a", "#a33a0f", ACCENT, "#ff8f5e"]
+    palette = ["#ebe9e3", "#ffd2bd", "#ff9b70", ACCENT, "#c93b00"]
 
     def color_for(c: int) -> str:
         if c == 0:
@@ -345,38 +345,38 @@ def render_contrib_graph() -> str:
         return palette[4]
 
     cells = []
-    start_x = 24
-    start_y = 52
-    step = 15
-    size = 11.5
+    start_x = 22
+    start_y = 38
+    step = 15.2
+    size = 9.5
     for wi, week in enumerate(weeks):
-        delay = 120 + wi * 18
+        delay = 80 + wi * 14
         for di, day in enumerate(week["contributionDays"]):
             x = start_x + wi * step
-            y = start_y + di * step
+            y = start_y + di * 10.5
             fill = color_for(day["contributionCount"])
             if STATIC or day["contributionCount"] == 0:
-                cells.append(f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="2.5" fill="{fill}"/>')
+                cells.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{size}" height="{size}" rx="2" fill="{fill}"/>')
             else:
                 cells.append(
-                    f'<rect class="sq" style="animation-delay:{delay + di * 10}ms" x="{x}" y="{y}" width="{size}" height="{size}" rx="2.5" fill="{fill}"/>'
+                    f'<rect class="sq" style="animation-delay:{delay + di * 8}ms" x="{x:.1f}" y="{y:.1f}" width="{size}" height="{size}" rx="2" fill="{fill}"/>'
                 )
 
-    sq_css = ".sq{opacity:0;transform-box:fill-box;transform-origin:center;animation:popSquare 0.35s cubic-bezier(0.23,1,0.32,1) forwards}"
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="196" viewBox="0 0 840 196" role="img" aria-label="GitHub contributions: {total} in the last year">
+    sq_css = ".sq{opacity:0;transform-box:fill-box;transform-origin:center;animation:popSquare 0.3s cubic-bezier(0.23,1,0.32,1) forwards}"
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="136" viewBox="0 0 840 136" role="img" aria-label="GitHub contributions: {total} in the last year">
   {anim_style(sq_css)}
-  <rect width="840" height="196" rx="14" fill="{BG}" stroke="{LINE}" stroke-width="1.5"/>
-  <text x="24" y="30" fill="{INK}" font-family="{SANS}" font-size="15" font-weight="700">{total:,} contributions in the last year</text>
-  <text x="816" y="30" text-anchor="end" fill="{MUTE}" font-family="{MONO}" font-size="11" font-weight="600">ACTIVE DAYS {active_days} · STREAK {streak}D · BEST {max_day['contributionCount']}</text>
-  <rect x="16" y="42" width="808" height="122" rx="10" fill="{CARD}" stroke="{LINE}" stroke-width="1"/>
+  <rect width="840" height="136" rx="12" fill="#f3f2ee" stroke="#dcd9d1" stroke-width="1.2"/>
+  <text x="20" y="24" fill="#111110" font-family="{SANS}" font-size="13.5" font-weight="700">{total:,} contributions in the last year</text>
+  <text x="820" y="24" text-anchor="end" fill="#64615a" font-family="{MONO}" font-size="10.5" font-weight="600">ACTIVE {active_days}D · STREAK {streak}D · BEST {max_day['contributionCount']}</text>
+  <rect x="14" y="32" width="812" height="84" rx="8" fill="#fbfaf7" stroke="#dcd9d1" stroke-width="1"/>
   {"".join(cells)}
-  <text x="24" y="182" fill="{MUTE}" font-family="{MONO}" font-size="10.5">AUTO-REFRESHED DAILY · GITHUB.COM/DHRUVIL-CODES</text>
-  <text x="720" y="182" fill="{MUTE}" font-family="{MONO}" font-size="10.5">LESS</text>
-  <rect x="754" y="173" width="10" height="10" rx="2" fill="{palette[0]}"/>
-  <rect x="767" y="173" width="10" height="10" rx="2" fill="{palette[1]}"/>
-  <rect x="780" y="173" width="10" height="10" rx="2" fill="{palette[2]}"/>
-  <rect x="793" y="173" width="10" height="10" rx="2" fill="{palette[3]}"/>
-  <rect x="806" y="173" width="10" height="10" rx="2" fill="{palette[4]}"/>
+  <text x="20" y="128" fill="#64615a" font-family="{MONO}" font-size="9.5">USEAIRGAP.DEV STYLE · DHRUVIL-CODES</text>
+  <text x="734" y="128" fill="#64615a" font-family="{MONO}" font-size="9.5">LESS</text>
+  <rect x="766" y="120" width="8" height="8" rx="1.5" fill="{palette[0]}"/>
+  <rect x="777" y="120" width="8" height="8" rx="1.5" fill="{palette[1]}"/>
+  <rect x="788" y="120" width="8" height="8" rx="1.5" fill="{palette[2]}"/>
+  <rect x="799" y="120" width="8" height="8" rx="1.5" fill="{palette[3]}"/>
+  <rect x="810" y="120" width="8" height="8" rx="1.5" fill="{palette[4]}"/>
 </svg>
 """
 

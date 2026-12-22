@@ -19,6 +19,10 @@ forge analyzes what coding agents actually do — tasks, runtime, tokens, cost, 
 
 basically, **observability & sandboxing for AI-assisted software engineering.**
 
+<br/>
+
+<img src="./assets/contrib-graph.svg" alt="GitHub contributions in useairgap.dev style" width="100%" />
+
 ---
 
 ## achievements & community
