@@ -10,6 +10,7 @@ ai engineer. builder. shipping systems that actually work.
 i'm currently building **[airgap](https://github.com/dhruvil-codes/airgap)** — an open-source Rust MCP server (**1.5k+ users**) that runs AI coding agent installs, builds, and tests in disposable cloud microVMs instead of on your machine, alongside **[forge](https://github.com/forge-open/forge)** — an open-source observability and optimization layer for AI coding agents.
 
 [![npm](https://img.shields.io/npm/v/airgap-mcp?style=flat-square&logo=npm&color=cb3837)](https://www.npmjs.com/package/airgap-mcp)
+[![npm downloads](https://img.shields.io/npm/dt/airgap-mcp?style=flat-square&logo=npm&color=ff5714&label=downloads)](https://www.npmjs.com/package/airgap-mcp)
 [![useairgap.dev](https://img.shields.io/badge/web-useairgap.dev-ff5714?style=flat-square)](https://www.useairgap.dev)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-listed-6e40c9?style=flat-square&logo=modelcontextprotocol&logoColor=white)](https://registry.modelcontextprotocol.io/v0/servers?search=dev.useairgap/airgap)
 [![CI](https://img.shields.io/github/actions/workflow/status/dhruvil-codes/airgap/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/dhruvil-codes/airgap/actions/workflows/ci.yml)
