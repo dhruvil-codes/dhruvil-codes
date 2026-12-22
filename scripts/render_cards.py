@@ -1,38 +1,53 @@
-"""Render useairgap.dev-styled animated SVG cards for dhruvil-codes profile README."""
+"""Render dark airgap-style animated SVG cards with embedded Geist fonts."""
 
 from __future__ import annotations
 
+import base64
 import json
 import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
+FONTS = ROOT / "fonts"
 CONTRIB_PATH = ROOT / "contributions.json"
 STATIC = os.environ.get("STATIC") == "1"
 
-# useairgap.dev palette
-PAPER = "#f3f2ee"
-PAPER_2 = "#ebe9e3"
-CARD = "#fbfaf7"
-INK = "#111110"
-INK_2 = "#3b3a36"
-MUTE = "#64615a"
-LINE = "#dcd9d1"
-LINE_2 = "#c8c4ba"
+# Dark airgap x ServerOS palette
+BG = "#0d0d0c"
+CARD = "#141413"
+SURFACE = "#1c1c1a"
+INK = "#f5f5f4"
+INK_2 = "#d6d3cd"
+MUTE = "#8a8780"
+LINE = "#262624"
+LINE_2 = "#333330"
 ACCENT = "#ff5714"
-ACCENT_SOFT = "#ffe6da"
-OK = "#2c7a4b"
-OK_SOFT = "#e1f0e6"
+ACCENT_SOFT = "#2a160c"
+OK = "#34d399"
+OK_SOFT = "#0d261d"
 
-SANS = "ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif"
-MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
+SANS = "'Geist',ui-sans-serif,system-ui,-apple-system,sans-serif"
+MONO = "'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace"
+
+
+def load_font_css() -> str:
+    sans_b64 = base64.b64encode((FONTS / "geist-latin.woff2").read_bytes()).decode("ascii")
+    mono_b64 = base64.b64encode((FONTS / "geist-mono-latin.woff2").read_bytes()).decode("ascii")
+    return (
+        "@font-face{font-family:'Geist';font-style:normal;font-weight:100 900;"
+        f"src:url(data:font/woff2;base64,{sans_b64}) format('woff2');}}"
+        "@font-face{font-family:'Geist Mono';font-style:normal;font-weight:100 900;"
+        f"src:url(data:font/woff2;base64,{mono_b64}) format('woff2');}}"
+    )
 
 
 def anim_style(extra: str = "") -> str:
+    font_css = load_font_css()
     if STATIC:
-        return "<style>.fade-up{opacity:1;transform:none}</style>"
+        return f"<style>{font_css}.fade-up,.tile-in,.sq{{opacity:1;transform:none}}</style>"
     return f"""<style>
+  {font_css}
   @keyframes fadeUp {{
     from {{ opacity: 0; transform: translateY(10px); }}
     to {{ opacity: 1; transform: translateY(0); }}
@@ -41,6 +56,14 @@ def anim_style(extra: str = "") -> str:
     0% {{ opacity: 0; transform: translateY(14px) rotate(-0.8deg); }}
     70% {{ opacity: 1; transform: translateY(-2px) rotate(0.2deg); }}
     100% {{ opacity: 1; transform: translateY(0) rotate(0); }}
+  }}
+  @keyframes floatCloud {{
+    0%, 100% {{ transform: translateY(0px); }}
+    50% {{ transform: translateY(-4px); }}
+  }}
+  @keyframes driftGlyph {{
+    0%, 100% {{ opacity: 0.45; transform: translateY(0px); }}
+    50% {{ opacity: 0.95; transform: translateY(-3px); }}
   }}
   @keyframes nudge {{
     0%, 100% {{ transform: translate(0, 0); }}
@@ -52,6 +75,9 @@ def anim_style(extra: str = "") -> str:
   }}
   .fade-up {{ opacity: 0; animation: fadeUp 0.55s cubic-bezier(0.23,1,0.32,1) forwards; }}
   .tile-in {{ opacity: 0; transform-box: fill-box; transform-origin: center; animation: tileIn 0.65s cubic-bezier(0.23,1,0.32,1) forwards; }}
+  .cloud-a {{ animation: floatCloud 4.6s ease-in-out infinite; }}
+  .cloud-b {{ animation: floatCloud 5.4s ease-in-out 0.7s infinite; }}
+  .glyph {{ animation: driftGlyph 3.4s ease-in-out infinite; }}
   .arrow-nudge {{ transform-box: fill-box; transform-origin: center; animation: nudge 2.2s ease-in-out infinite; }}
   {extra}
   @media (prefers-reduced-motion: reduce) {{
@@ -60,75 +86,111 @@ def anim_style(extra: str = "") -> str:
 </style>"""
 
 
+def pixel_cloud(cx: float, cy: float, px: float, anim_cls: str) -> str:
+    """Render a pixelated orange cloud with radial dot halo matching the reference banner."""
+    # 13-col x 8-row pixel silhouette
+    rows = [
+        ".....XXXX....",
+        "....XXXXXX...",
+        "...XXXXXXXX..",
+        ".XXXXXXXXXXX.",
+        "XXXXXXXXXXXXX",
+        "XXXXXXXXXXXXX",
+        "XXXXXXXXXXXXX",
+        ".XXXXXXXXXXX.",
+    ]
+    row_colors = [
+        "#ffb58f",
+        "#ffa070",
+        "#ff884d",
+        "#ff702e",
+        "#ff5e1a",
+        "#ff5714",
+        "#ee4a08",
+        "#d93f04",
+    ]
+    step = px + 1.4
+    w = len(rows[0]) * step
+    h = len(rows) * step
+    ox = cx - w / 2
+    oy = cy - h / 2
+
+    dots = []
+    # Subtle radial dot-matrix halo behind the cloud
+    for gx in range(-6, 7):
+        for gy in range(-4, 5):
+            dist = (gx * 0.75) ** 2 + gy ** 2
+            if 6.5 < dist < 24:
+                dx = cx + gx * step * 1.15
+                dy = cy + gy * step * 1.15
+                op = max(0.08, 0.35 - dist * 0.011)
+                dots.append(f'<circle cx="{dx:.1f}" cy="{dy:.1f}" r="1.1" fill="#8a8780" opacity="{op:.2f}"/>')
+
+    pixels = []
+    for ri, row in enumerate(rows):
+        col = row_colors[ri]
+        for ci, ch in enumerate(row):
+            if ch == "X":
+                x = ox + ci * step
+                y = oy + ri * step
+                pixels.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{px}" height="{px}" rx="0.8" fill="{col}"/>')
+
+    cls = "" if STATIC else f' class="{anim_cls}"'
+    return f"<g{cls}>{''.join(dots)}{''.join(pixels)}</g>"
+
+
 def render_hero() -> str:
+    clouds = "\n    ".join([
+        pixel_cloud(64, 118, 5.2, "cloud-a"),
+        pixel_cloud(190, 186, 3.2, "cloud-b"),
+        pixel_cloud(736, 48, 3.6, "cloud-b"),
+        pixel_cloud(772, 182, 5.0, "cloud-a"),
+    ])
+    glyphs = [
+        (194, 34, "&lt;/&gt;", "0s"),
+        (46, 70, "+", "0.5s"),
+        (122, 182, "+  $_", "1.0s"),
+        (652, 46, "+", "0.3s"),
+        (618, 178, "=&gt;", "0.9s"),
+        (736, 134, "{}", "1.4s"),
+    ]
+    glyph_svg = "\n    ".join(
+        f'<text class="glyph" style="animation-delay:{d}" x="{x}" y="{y}" fill="{ACCENT}" font-family="{MONO}" font-size="13" font-weight="600">{g}</text>'
+        for x, y, g, d in glyphs
+    )
     shine = (
         ""
         if STATIC
         else """
-    <linearGradient id="nameShine" x1="-100%" y1="0%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="#111110"/>
-      <stop offset="42%" stop-color="#111110"/>
-      <stop offset="50%" stop-color="#ff5714"/>
-      <stop offset="58%" stop-color="#111110"/>
-      <stop offset="100%" stop-color="#111110"/>
-      <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="2 0" dur="4.2s" repeatCount="indefinite"/>
+    <linearGradient id="whiteShine" x1="-100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#f5f5f4"/>
+      <stop offset="42%" stop-color="#f5f5f4"/>
+      <stop offset="50%" stop-color="#ffb088"/>
+      <stop offset="58%" stop-color="#f5f5f4"/>
+      <stop offset="100%" stop-color="#f5f5f4"/>
+      <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="2 0" dur="4.4s" repeatCount="indefinite"/>
     </linearGradient>"""
     )
-    sweep = (
-        ""
-        if STATIC
-        else """
-    <rect x="-260" y="0" width="260" height="214" fill="url(#sweep)">
-      <animate attributeName="x" from="-260" to="840" dur="5.5s" repeatCount="indefinite"/>
-    </rect>"""
-    )
-    pulse = (
-        ""
-        if STATIC
-        else """
-    <circle cx="48" cy="39" r="4.5" fill="none" stroke="#ff5714" stroke-width="1.2">
-      <animate attributeName="r" values="4.5;10;4.5" dur="1.8s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.7;0;0.7" dur="1.8s" repeatCount="indefinite"/>
-    </circle>"""
-    )
-    name_fill = INK if STATIC else "url(#nameShine)"
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="214" viewBox="0 0 840 214" role="img" aria-label="Dhruvil Mistry - AI Engineer &amp; Builder">
-  <defs>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="{LINE}" stroke-width="1"/>
-    </pattern>
-    <linearGradient id="sweep" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{ACCENT}" stop-opacity="0"/>
-      <stop offset="50%" stop-color="{ACCENT}" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="{ACCENT}" stop-opacity="0"/>
-    </linearGradient>{shine}
-    <clipPath id="cardClip"><rect x="0" y="0" width="840" height="214" rx="14"/></clipPath>
+    text_fill = INK if STATIC else "url(#whiteShine)"
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="224" viewBox="0 0 840 224" role="img" aria-label="dhruvil x airgap">
+  <defs>{shine}
+    <clipPath id="heroClip"><rect width="840" height="224" rx="14"/></clipPath>
   </defs>
   {anim_style()}
-  <g clip-path="url(#cardClip)">
-    <rect width="840" height="214" fill="{PAPER}"/>
-    <rect width="840" height="214" fill="url(#grid)" opacity="0.72"/>{sweep}
-    <rect x="1" y="1" width="838" height="212" rx="13" fill="none" stroke="{LINE_2}" stroke-width="1.5"/>
+  <g clip-path="url(#heroClip)">
+    <rect width="840" height="224" fill="{BG}"/>
+    <rect x="1" y="1" width="838" height="222" rx="13" fill="none" stroke="{LINE}" stroke-width="1.5"/>
+    {clouds}
+    {glyph_svg}
 
     <g class="fade-up" style="animation-delay:0ms">
-      <rect x="32" y="26" width="248" height="26" rx="13" fill="{CARD}" stroke="{LINE}" stroke-width="1"/>
-      <circle cx="48" cy="39" r="4.5" fill="{ACCENT}"/>{pulse}
-      <text x="61" y="43" fill="{INK_2}" font-family="{MONO}" font-size="11" font-weight="600" letter-spacing="0.04em">BUILDING AIRGAP · 1.5K+ USERS</text>
-
-      <rect x="652" y="26" width="156" height="26" rx="6" fill="{ACCENT_SOFT}" stroke="{ACCENT}" stroke-opacity="0.35" stroke-width="1"/>
-      <text x="730" y="43" text-anchor="middle" fill="{ACCENT}" font-family="{MONO}" font-size="11" font-weight="700">npx airgap-mcp</text>
+      <text x="420" y="96" text-anchor="middle" fill="{text_fill}" font-family="{SANS}" font-size="44" font-weight="700" letter-spacing="-0.035em">dhruvil <tspan fill="{ACCENT}">×</tspan> airgap</text>
     </g>
-
-    <g class="fade-up" style="animation-delay:90ms">
-      <text x="32" y="100" fill="{name_fill}" font-family="{SANS}" font-size="38" font-weight="800" letter-spacing="-0.03em">hey, i'm dhruvil</text>
+    <g class="fade-up" style="animation-delay:110ms">
+      <text x="420" y="138" text-anchor="middle" fill="{INK_2}" font-family="{SANS}" font-size="20" font-weight="600" letter-spacing="-0.02em">AI engineer shipping agent infra &amp; microVM sandboxes</text>
     </g>
-    <g class="fade-up" style="animation-delay:170ms">
-      <text x="32" y="132" fill="{INK_2}" font-family="{SANS}" font-size="17" font-weight="500">ai engineer. builder. shipping systems that actually work.</text>
-    </g>
-
-    <line x1="32" y1="156" x2="808" y2="156" stroke="{LINE}" stroke-width="1"/>
-    <g class="fade-up" style="animation-delay:240ms">
-      <text x="32" y="182" fill="{MUTE}" font-family="{MONO}" font-size="12" font-weight="600">GUILD @FactoryAI   ·   AMBASSADOR @gmi_cloud · @instabox_sh · @getcontextdev</text>
+    <g class="fade-up" style="animation-delay:210ms">
+      <text x="420" y="172" text-anchor="middle" fill="{MUTE}" font-family="{SANS}" font-size="14" font-weight="400">1.5k+ airgap users · guild @FactoryAI · ambassador @gmi_cloud, @instabox_sh &amp; @getcontextdev</text>
     </g>
   </g>
 </svg>
@@ -157,7 +219,7 @@ def render_tile(
   {anim_style()}
   <g class="tile-in" style="animation-delay:{delay_ms}ms">
     <rect x="1" y="1" width="266" height="146" rx="12" fill="{CARD}" stroke="{LINE}" stroke-width="1.5"/>
-    <rect x="1" y="1" width="266" height="4" rx="2" fill="{accent}"/>
+    <rect x="1" y="1" width="266" height="3.5" rx="2" fill="{accent}"/>
 
     <circle cx="24" cy="24" r="4" fill="{accent}"/>{ring}
     <text x="36" y="28" fill="{accent}" font-family="{MONO}" font-size="10.5" font-weight="700" letter-spacing="0.06em">{tag}</text>
@@ -167,8 +229,8 @@ def render_tile(
       <text x="239" y="30" text-anchor="middle" fill="{accent}" font-family="{SANS}" font-size="13" font-weight="700">↗</text>
     </g>
 
-    <text x="20" y="76" fill="{INK}" font-family="{SANS}" font-size="30" font-weight="800" letter-spacing="-0.03em">{metric}</text>
-    <text x="20" y="102" fill="{INK}" font-family="{SANS}" font-size="14" font-weight="700">{title}</text>
+    <text x="20" y="76" fill="{INK}" font-family="{SANS}" font-size="30" font-weight="700" letter-spacing="-0.03em">{metric}</text>
+    <text x="20" y="102" fill="{INK_2}" font-family="{SANS}" font-size="14" font-weight="600">{title}</text>
     <text x="20" y="124" fill="{MUTE}" font-family="{MONO}" font-size="10.5">{subtitle}</text>
   </g>
 </svg>
@@ -209,8 +271,8 @@ def render_pipeline() -> str:
         )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="176" viewBox="0 0 840 176" role="img" aria-label="Airgap 4-gate microVM execution pipeline">
   {anim_style()}
-  <rect width="840" height="176" rx="14" fill="{PAPER}" stroke="{LINE}" stroke-width="1.5"/>
-  <text x="24" y="28" fill="{MUTE}" font-family="{MONO}" font-size="11" font-weight="700" letter-spacing="0.08em">EXECUTION PIPELINE · EVERY CALL CROSSES ONE BOUNDARY</text>
+  <rect width="840" height="176" rx="14" fill="{BG}" stroke="{LINE}" stroke-width="1.5"/>
+  <text x="24" y="28" fill="{MUTE}" font-family="{MONO}" font-size="11" font-weight="600" letter-spacing="0.08em">EXECUTION PIPELINE · EVERY CALL CROSSES ONE BOUNDARY</text>
   <rect x="698" y="14" width="118" height="22" rx="11" fill="{OK_SOFT}" stroke="{OK}" stroke-opacity="0.35" stroke-width="1"/>
   <text x="757" y="29" text-anchor="middle" fill="{OK}" font-family="{MONO}" font-size="10.5" font-weight="700">0 HOST RUNS</text>
   <line x1="115" y1="88" x2="725" y2="88" stroke="{LINE_2}" stroke-width="2" stroke-dasharray="4 4"/>{packet}
@@ -227,9 +289,10 @@ def render_cognee() -> str:
         else '<animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>'
     )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="164" viewBox="0 0 840 164" role="img" aria-label="Cognee founder Vasilije1990 comment on PR #5428">
-  <rect width="840" height="164" rx="12" fill="{PAPER}" stroke="{LINE}" stroke-width="1.5"/>
-  <rect x="0" y="0" width="840" height="44" rx="12" fill="{PAPER_2}"/>
-  <rect x="0" y="32" width="840" height="12" fill="{PAPER_2}"/>
+  {anim_style()}
+  <rect width="840" height="164" rx="12" fill="{BG}" stroke="{LINE}" stroke-width="1.5"/>
+  <rect x="0" y="0" width="840" height="44" rx="12" fill="{CARD}"/>
+  <rect x="0" y="32" width="840" height="12" fill="{CARD}"/>
   <line x1="0" y1="44" x2="840" y2="44" stroke="{LINE}" stroke-width="1"/>
   <circle cx="24" cy="22" r="10" fill="{ACCENT}"/>
   <text x="24" y="26" text-anchor="middle" fill="#ffffff" font-family="{SANS}" font-size="11" font-weight="700">V</text>
@@ -239,8 +302,8 @@ def render_cognee() -> str:
   <circle cx="702" cy="22" r="3.5" fill="{OK}">{pulse}</circle>
   <text x="758" y="26" text-anchor="middle" fill="{OK}" font-family="{MONO}" font-size="10.5" font-weight="700">APPROVED &amp; MERGED</text>
   <rect x="20" y="56" width="800" height="62" rx="8" fill="{CARD}" stroke="{LINE}" stroke-width="1"/>
-  <text x="34" y="82" fill="{INK}" font-family="{SANS}" font-size="15.5" font-weight="600">“That's a super interesting observation. I would have never thought</text>
-  <text x="34" y="104" fill="{INK}" font-family="{SANS}" font-size="15.5" font-weight="600">about that bug happening ever.”</text>
+  <text x="34" y="82" fill="{INK}" font-family="{SANS}" font-size="15.5" font-weight="500">“That's a super interesting observation. I would have never thought</text>
+  <text x="34" y="104" fill="{INK}" font-family="{SANS}" font-size="15.5" font-weight="500">about that bug happening ever.”</text>
   <text x="24" y="144" fill="{MUTE}" font-family="{MONO}" font-size="11.5">fix(recall): Make the skill gate fire on Chinese queries · topoteretes/cognee#5428</text>
 </svg>
 """
@@ -257,7 +320,6 @@ def render_contrib_graph() -> str:
     max_day = max(all_days, key=lambda d: d["contributionCount"], default={"contributionCount": 0})
     max_count = max(1, max_day["contributionCount"])
 
-    # Current streak (walk backwards, allow today=0 if yesterday>0)
     streak = 0
     started = False
     for d in reversed(all_days):
@@ -268,7 +330,7 @@ def render_contrib_graph() -> str:
         elif started:
             break
 
-    palette = [PAPER_2, "#ffd2bd", "#ff9b70", ACCENT, "#c93b00"]
+    palette = [SURFACE, "#5c220a", "#a33a0f", ACCENT, "#ff8f5e"]
 
     def color_for(c: int) -> str:
         if c == 0:
@@ -303,8 +365,8 @@ def render_contrib_graph() -> str:
     sq_css = ".sq{opacity:0;transform-box:fill-box;transform-origin:center;animation:popSquare 0.35s cubic-bezier(0.23,1,0.32,1) forwards}"
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="196" viewBox="0 0 840 196" role="img" aria-label="GitHub contributions: {total} in the last year">
   {anim_style(sq_css)}
-  <rect width="840" height="196" rx="14" fill="{PAPER}" stroke="{LINE}" stroke-width="1.5"/>
-  <text x="24" y="30" fill="{INK}" font-family="{SANS}" font-size="15" font-weight="800">{total:,} contributions in the last year</text>
+  <rect width="840" height="196" rx="14" fill="{BG}" stroke="{LINE}" stroke-width="1.5"/>
+  <text x="24" y="30" fill="{INK}" font-family="{SANS}" font-size="15" font-weight="700">{total:,} contributions in the last year</text>
   <text x="816" y="30" text-anchor="end" fill="{MUTE}" font-family="{MONO}" font-size="11" font-weight="600">ACTIVE DAYS {active_days} · STREAK {streak}D · BEST {max_day['contributionCount']}</text>
   <rect x="16" y="42" width="808" height="122" rx="10" fill="{CARD}" stroke="{LINE}" stroke-width="1"/>
   {"".join(cells)}
@@ -331,14 +393,14 @@ def main() -> None:
         encoding="utf-8",
     )
     (ASSETS / "tile-hackathon.svg").write_text(
-        render_tile("OPENAI HACKATHON", "30K+", "applicants", "selected · built minutz", INK, PAPER_2, 460),
+        render_tile("OPENAI HACKATHON", "30K+", "applicants", "selected · built minutz", INK, SURFACE, 460),
         encoding="utf-8",
     )
     (ASSETS / "airgap-pipeline.svg").write_text(render_pipeline(), encoding="utf-8")
     (ASSETS / "cognee-founder.svg").write_text(render_cognee(), encoding="utf-8")
     if CONTRIB_PATH.exists():
         (ASSETS / "contrib-graph.svg").write_text(render_contrib_graph(), encoding="utf-8")
-    print("Rendered all SVG cards into", ASSETS)
+    print("Rendered all dark Geist SVG cards into", ASSETS)
 
 
 if __name__ == "__main__":
