@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 FONTS = ROOT / "fonts"
 CONTRIB_PATH = ROOT / "contributions.json"
+NPM_PATH = ROOT / "npm_downloads.json"
 STATIC = os.environ.get("STATIC") == "1"
 
 # Dark airgap x ServerOS palette
@@ -381,6 +382,58 @@ def render_contrib_graph() -> str:
 """
 
 
+def render_npm_chart() -> str:
+    raw = json.loads(NPM_PATH.read_text(encoding="utf-8-sig"))
+    rows = raw["downloads"]
+    total = sum(d["downloads"] for d in rows)
+    peak = max(rows, key=lambda d: d["downloads"])
+    max_v = max(1, peak["downloads"])
+
+    x0, y0, w, h = 24.0, 42.0, 792.0, 72.0
+    n = max(1, len(rows) - 1)
+    pts = []
+    for i, d in enumerate(rows):
+        px = x0 + (i / n) * w
+        py = y0 + h - (d["downloads"] / max_v) * (h - 8.0)
+        pts.append((px, py, d))
+
+    line_d = "M " + " L ".join(f"{x:.1f},{y:.1f}" for x, y, _ in pts)
+    area_d = f"{line_d} L {pts[-1][0]:.1f},{y0 + h:.1f} L {pts[0][0]:.1f},{y0 + h:.1f} Z"
+    peak_pt = max(pts, key=lambda p: p[2]["downloads"])
+
+    draw_css = (
+        ""
+        if STATIC
+        else "@keyframes drawLine{from{stroke-dashoffset:1600}to{stroke-dashoffset:0}}"
+        ".npm-line{stroke-dasharray:1600;stroke-dashoffset:1600;animation:drawLine 1.4s cubic-bezier(0.23,1,0.32,1) forwards}"
+    )
+    pulse = (
+        ""
+        if STATIC
+        else f'<circle cx="{peak_pt[0]:.1f}" cy="{peak_pt[1]:.1f}" r="4" fill="none" stroke="{ACCENT}" stroke-width="1.2"><animate attributeName="r" values="4;10;4" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.8;0;0.8" dur="2s" repeatCount="indefinite"/></circle>'
+    )
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="840" height="142" viewBox="0 0 840 142" role="img" aria-label="airgap-mcp npm downloads: {total} total">
+  <defs>
+    <linearGradient id="npmFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{ACCENT}" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="{ACCENT}" stop-opacity="0.01"/>
+    </linearGradient>
+  </defs>
+  {anim_style(draw_css)}
+  <rect width="840" height="142" rx="12" fill="#f3f2ee" stroke="#dcd9d1" stroke-width="1.2"/>
+  <text x="20" y="24" fill="#111110" font-family="{SANS}" font-size="13.5" font-weight="700">airgap-mcp · {total:,} npm downloads</text>
+  <text x="820" y="24" text-anchor="end" fill="#64615a" font-family="{MONO}" font-size="10.5" font-weight="600">PEAK {peak['downloads']}/DAY ({peak['day']}) · 29D</text>
+  <rect x="14" y="32" width="812" height="90" rx="8" fill="#fbfaf7" stroke="#dcd9d1" stroke-width="1"/>
+  <line x1="24" y1="78" x2="816" y2="78" stroke="#ebe9e3" stroke-width="1" stroke-dasharray="3 3"/>
+  <path d="{area_d}" fill="url(#npmFill)"/>
+  <path class="npm-line" d="{line_d}" fill="none" stroke="{ACCENT}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="{peak_pt[0]:.1f}" cy="{peak_pt[1]:.1f}" r="3.5" fill="{ACCENT}"/>{pulse}
+  <text x="20" y="134" fill="#64615a" font-family="{MONO}" font-size="9.5">{rows[0]['day']} → {rows[-1]['day']}</text>
+  <text x="820" y="134" text-anchor="end" fill="#64615a" font-family="{MONO}" font-size="9.5">SOURCE: API.NPMJS.ORG · USEAIRGAP.DEV STYLE</text>
+</svg>
+"""
+
+
 def main() -> None:
     ASSETS.mkdir(parents=True, exist_ok=True)
     (ASSETS / "hero-banner.svg").write_text(render_hero(), encoding="utf-8")
@@ -400,6 +453,8 @@ def main() -> None:
     (ASSETS / "cognee-founder.svg").write_text(render_cognee(), encoding="utf-8")
     if CONTRIB_PATH.exists():
         (ASSETS / "contrib-graph.svg").write_text(render_contrib_graph(), encoding="utf-8")
+    if NPM_PATH.exists():
+        (ASSETS / "npm-downloads.svg").write_text(render_npm_chart(), encoding="utf-8")
     print("Rendered all dark Geist SVG cards into", ASSETS)
 
 
