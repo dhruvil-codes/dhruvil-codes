@@ -1,53 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="210" viewBox="0 0 840 210" role="img" aria-label="Dhruvil Mistry - AI Engineer &amp; Builder">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="214" viewBox="0 0 840 214" role="img" aria-label="Dhruvil Mistry - AI Engineer &amp; Builder">
   <defs>
     <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
       <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#dcd9d1" stroke-width="1"/>
     </pattern>
     <linearGradient id="sweep" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#ff5714" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ff5714" stop-opacity="0.16"/>
+      <stop offset="50%" stop-color="#ff5714" stop-opacity="0.14"/>
       <stop offset="100%" stop-color="#ff5714" stop-opacity="0"/>
     </linearGradient>
-    <clipPath id="cardClip">
-      <rect x="0" y="0" width="840" height="210" rx="14"/>
-    </clipPath>
+    <linearGradient id="nameShine" x1="-100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#111110"/>
+      <stop offset="42%" stop-color="#111110"/>
+      <stop offset="50%" stop-color="#ff5714"/>
+      <stop offset="58%" stop-color="#111110"/>
+      <stop offset="100%" stop-color="#111110"/>
+      <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="2 0" dur="4.2s" repeatCount="indefinite"/>
+    </linearGradient>
+    <clipPath id="cardClip"><rect x="0" y="0" width="840" height="214" rx="14"/></clipPath>
   </defs>
-
+  <style>
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes tileIn {
+    0% { opacity: 0; transform: translateY(14px) rotate(-0.8deg); }
+    70% { opacity: 1; transform: translateY(-2px) rotate(0.2deg); }
+    100% { opacity: 1; transform: translateY(0) rotate(0); }
+  }
+  @keyframes nudge {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(2.5px, -2.5px); }
+  }
+  @keyframes popSquare {
+    from { opacity: 0; transform: scale(0.4); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .fade-up { opacity: 0; animation: fadeUp 0.55s cubic-bezier(0.23,1,0.32,1) forwards; }
+  .tile-in { opacity: 0; transform-box: fill-box; transform-origin: center; animation: tileIn 0.65s cubic-bezier(0.23,1,0.32,1) forwards; }
+  .arrow-nudge { transform-box: fill-box; transform-origin: center; animation: nudge 2.2s ease-in-out infinite; }
+  
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; opacity: 1 !important; transform: none !important; }
+  }
+</style>
   <g clip-path="url(#cardClip)">
-    <rect width="840" height="210" fill="#f3f2ee"/>
-    <rect width="840" height="210" fill="url(#grid)" opacity="0.7"/>
-
-    <!-- Subtle animated scanner sweep -->
-    <rect x="-260" y="0" width="260" height="210" fill="url(#sweep)">
+    <rect width="840" height="214" fill="#f3f2ee"/>
+    <rect width="840" height="214" fill="url(#grid)" opacity="0.72"/>
+    <rect x="-260" y="0" width="260" height="214" fill="url(#sweep)">
       <animate attributeName="x" from="-260" to="840" dur="5.5s" repeatCount="indefinite"/>
     </rect>
+    <rect x="1" y="1" width="838" height="212" rx="13" fill="none" stroke="#c8c4ba" stroke-width="1.5"/>
 
-    <!-- Outer card frame -->
-    <rect x="1" y="1" width="838" height="208" rx="13" fill="none" stroke="#c8c4ba" stroke-width="1.5"/>
-
-    <!-- Top status pill -->
-    <rect x="32" y="26" width="248" height="26" rx="13" fill="#fbfaf7" stroke="#dcd9d1" stroke-width="1"/>
-    <circle cx="48" cy="39" r="4.5" fill="#ff5714">
-      <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" repeatCount="indefinite"/>
-    </circle>
+    <g class="fade-up" style="animation-delay:0ms">
+      <rect x="32" y="26" width="248" height="26" rx="13" fill="#fbfaf7" stroke="#dcd9d1" stroke-width="1"/>
+      <circle cx="48" cy="39" r="4.5" fill="#ff5714"/>
     <circle cx="48" cy="39" r="4.5" fill="none" stroke="#ff5714" stroke-width="1.2">
       <animate attributeName="r" values="4.5;10;4.5" dur="1.8s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0.7;0;0.7" dur="1.8s" repeatCount="indefinite"/>
     </circle>
-    <text x="61" y="43" fill="#3b3a36" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="600" letter-spacing="0.04em">BUILDING AIRGAP · 1.5K+ USERS</text>
+      <text x="61" y="43" fill="#3b3a36" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="600" letter-spacing="0.04em">BUILDING AIRGAP · 1.5K+ USERS</text>
 
-    <!-- Right badge -->
-    <rect x="652" y="26" width="156" height="26" rx="6" fill="#ffe6da" stroke="#ff5714" stroke-opacity="0.35" stroke-width="1"/>
-    <text x="730" y="43" text-anchor="middle" fill="#ff5714" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="700">npx airgap-mcp</text>
+      <rect x="652" y="26" width="156" height="26" rx="6" fill="#ffe6da" stroke="#ff5714" stroke-opacity="0.35" stroke-width="1"/>
+      <text x="730" y="43" text-anchor="middle" fill="#ff5714" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="700">npx airgap-mcp</text>
+    </g>
 
-    <!-- Main Headline -->
-    <text x="32" y="96" fill="#111110" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="36" font-weight="800" letter-spacing="-0.03em">hey, i'm dhruvil</text>
-    <text x="32" y="128" fill="#3b3a36" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="17" font-weight="500">ai engineer. builder. shipping systems that actually work.</text>
+    <g class="fade-up" style="animation-delay:90ms">
+      <text x="32" y="100" fill="url(#nameShine)" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="38" font-weight="800" letter-spacing="-0.03em">hey, i'm dhruvil</text>
+    </g>
+    <g class="fade-up" style="animation-delay:170ms">
+      <text x="32" y="132" fill="#3b3a36" font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif" font-size="17" font-weight="500">ai engineer. builder. shipping systems that actually work.</text>
+    </g>
 
-    <!-- Divider -->
-    <line x1="32" y1="152" x2="808" y2="152" stroke="#dcd9d1" stroke-width="1"/>
-
-    <!-- Footer tags -->
-    <text x="32" y="178" fill="#64615a" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="600">GUILD @FactoryAI   ·   AMBASSADOR @gmi_cloud · @instabox_sh · @getcontextdev</text>
+    <line x1="32" y1="156" x2="808" y2="156" stroke="#dcd9d1" stroke-width="1"/>
+    <g class="fade-up" style="animation-delay:240ms">
+      <text x="32" y="182" fill="#64615a" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="600">GUILD @FactoryAI   ·   AMBASSADOR @gmi_cloud · @instabox_sh · @getcontextdev</text>
+    </g>
   </g>
 </svg>

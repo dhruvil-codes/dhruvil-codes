@@ -4,6 +4,16 @@
 
 <br/><br/>
 
+<a href="https://www.useairgap.dev"><img src="./assets/tile-airgap.svg" alt="Airgap - 1.5K+ users" width="32.5%" /></a>
+<a href="https://github.com/dhruvil-codes"><img src="./assets/tile-oss.svg" alt="Open Source - 12+ merged PRs" width="32.5%" /></a>
+<a href="https://www.bydhruvil.in"><img src="./assets/tile-hackathon.svg" alt="OpenAI Hackathon - 30K+ applicants" width="32.5%" /></a>
+
+<br/><br/>
+
+<img src="./assets/contrib-graph.svg" alt="GitHub contributions in useairgap.dev orange" width="100%" />
+
+<br/><br/>
+
 [![Portfolio](https://img.shields.io/badge/portfolio-bydhruvil.in-111110?style=flat-square)](https://www.bydhruvil.in)
 [![X](https://img.shields.io/badge/x-@bydhruvil-111110?style=flat-square&logo=x&logoColor=white)](https://x.com/bydhruvil)
 [![LinkedIn](https://img.shields.io/badge/linkedin-dhruvil_mistry-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/dhruvil-mistry)
@@ -42,7 +52,7 @@ npx -y airgap-mcp setup --yes
 ## 🏆 achievements & community
 
 - **OpenAI × Outskill Hackathon** — selected/winner out of **30,000+ applicants** (built **minutz**)
-- **Airgap** — **1.5k+ users** sandboxing AI coding agents (`useairgap.dev`)
+- **Airgap** — **1.5k+ users** sandboxing AI coding agents in microVMs (`useairgap.dev`)
 - **Factory AI Guild** — member (`@FactoryAI`)
 - **Ecosystem Ambassador** — **`@gmi_cloud`** (GMI Clouders), **`@instabox_sh`**, and **`@getcontextdev`**
 
