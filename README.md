@@ -4,9 +4,7 @@
 
 <br/><br/>
 
-<a href="https://www.useairgap.dev"><img src="./assets/tile-airgap.svg" alt="Airgap - 1.5K+ users" width="32.5%" /></a>
-<a href="https://github.com/dhruvil-codes"><img src="./assets/tile-oss.svg" alt="Open Source - 12+ merged PRs" width="32.5%" /></a>
-<a href="https://www.bydhruvil.in"><img src="./assets/tile-hackathon.svg" alt="OpenAI Hackathon - 30K+ applicants" width="32.5%" /></a>
+<a href="https://www.useairgap.dev"><img src="./assets/tile-airgap.svg" alt="Airgap - 1.5K+ users" width="33.333%" /></a><a href="https://github.com/dhruvil-codes"><img src="./assets/tile-oss.svg" alt="Open Source - 12+ merged PRs" width="33.333%" /></a><a href="https://www.bydhruvil.in"><img src="./assets/tile-hackathon.svg" alt="OpenAI Hackathon - 30K+ applicants" width="33.333%" /></a>
 
 <br/><br/>
 
