@@ -5,8 +5,6 @@ ai engineer. builder. shipping systems that actually work.
 [![Portfolio](https://img.shields.io/badge/portfolio-bydhruvil.in-111110?style=flat-square)](https://www.bydhruvil.in)
 [![X](https://img.shields.io/badge/x-@bydhruvil-111110?style=flat-square&logo=x&logoColor=white)](https://x.com/bydhruvil)
 [![LinkedIn](https://img.shields.io/badge/linkedin-dhruvil_mistry-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/dhruvil-mistry)
-[![GitHub](https://img.shields.io/badge/github-dhruvil--codes-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/dhruvil-codes)
-[![Dev.to](https://img.shields.io/badge/dev.to-@bydhruvil-0A0A0A?style=flat-square&logo=devdotto&logoColor=white)](https://dev.to/bydhruvil)
 [![Medium](https://img.shields.io/badge/medium-@bydhruvil-111110?style=flat-square&logo=medium&logoColor=white)](https://bydhruvil.medium.com)
 
 i'm currently building **[airgap](https://github.com/dhruvil-codes/airgap)** — an open-source Rust MCP server (**1.5k+ users**) that runs AI coding agent installs, builds, and tests in disposable cloud microVMs instead of on your machine, alongside **[forge](https://github.com/forge-open/forge)** — an open-source observability and optimization layer for AI coding agents.
