@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="164" viewBox="0 0 840 164" role="img" aria-label="Cognee founder Vasilije1990 comment on PR #5428">
+  <rect width="840" height="164" rx="12" fill="#f3f2ee" stroke="#dcd9d1" stroke-width="1.5"/>
+  <rect x="0" y="0" width="840" height="44" rx="12" fill="#ebe9e3"/>
+  <rect x="0" y="32" width="840" height="12" fill="#ebe9e3"/>
+  <line x1="0" y1="44" x2="840" y2="44" stroke="#dcd9d1" stroke-width="1"/>
+  <circle cx="24" cy="22" r="10" fill="#ff5714"/>
+  <text x="24" y="26" text-anchor="middle" fill="#ffffff" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="11" font-weight="700">V</text>
+  <text x="44" y="26" fill="#111110" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="13" font-weight="700">Vasilije1990</text>
+  <text x="132" y="26" fill="#64615a" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="12">Cognee Founder · commented on topoteretes/cognee#5428</text>
+  <rect x="688" y="11" width="128" height="22" rx="11" fill="#e1f0e6" stroke="#2c7a4b" stroke-opacity="0.35" stroke-width="1"/>
+  <circle cx="702" cy="22" r="3.5" fill="#2c7a4b">
+    <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="758" y="26" text-anchor="middle" fill="#2c7a4b" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10.5" font-weight="700">APPROVED &amp; MERGED</text>
+  <rect x="20" y="56" width="800" height="62" rx="8" fill="#fbfaf7" stroke="#dcd9d1" stroke-width="1"/>
+  <text x="34" y="82" fill="#111110" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="15.5" font-weight="600">“That's a super interesting observation. I would have never thought</text>
+  <text x="34" y="104" fill="#111110" font-family="ui-sans-serif,system-ui,-apple-system,sans-serif" font-size="15.5" font-weight="600">about that bug happening ever.”</text>
+  <text x="24" y="144" fill="#64615a" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5">fix(recall): Make the skill gate fire on Chinese queries · topoteretes/cognee#5428</text>
+</svg>
